@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Store</title>
+</head>
+<body>
+
+    <h1>Book Store</h1>
+
+    <h2>Books</h2>
+
+    {% for book in books %}
+        <p>
+            Title: {{ book.title }}<br>
+            Author: {{ book.author }}<br>
+            Price: ₹{{ book.price }}<br>
+            Stock: {{ book.stock }}
+        </p>
+        <hr>
+    {% empty %}
+        <p>No books available.</p>
+    {% endfor %}
+
+
+    <h2>Customers</h2>
+
+    {% for customer in customers %}
+        <p>
+            Name: {{ customer.name }}<br>
+            Email: {{ customer.email }}<br>
+            Phone: {{ customer.phone }}
+        </p>
+        <hr>
+    {% empty %}
+        <p>No customers available.</p>
+    {% endfor %}
+
+
+    <h2>Orders</h2>
+
+    {% for order in orders %}
+        <p>
+            Customer: {{ order.customer.name }}<br>
+            Book: {{ order.book.title }}<br>
+            Quantity: {{ order.quantity }}<br>
+            Order Date: {{ order.order_date }}
+        </p>
+        <hr>
+    {% empty %}
+        <p>No orders available.</p>
+    {% endfor %}
+
+
+</body>
+</html>
